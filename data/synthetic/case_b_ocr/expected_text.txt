@@ -1,0 +1,3 @@
+Vital signs
+Blood pressure 128/82 mmHg
+Temperature 36.8 C
