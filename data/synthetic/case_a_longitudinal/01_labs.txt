@@ -1,0 +1,5 @@
+Outpatient laboratory report
+Date: 12 January 2026
+Hemoglobin 13.1 g/dL
+Creatinine 0.9 mg/dL
+Potassium 4.1 mmol/L
