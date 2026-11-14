@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "schema_version": 1,
+      "task": "handwriting_word_ocr",
+      "model": "Tesseract",
+      "dataset": "RxHandBD v3 ML",
+      "dataset_sha256": "c6371c0a3a89301c0b6b2eac1d2d49f6f3d8e559a7a71b338655dde0a6a63b51",
+      "split": "test",
+      "samples": 1115,
+      "metrics": {
+        "samples": 1115,
+        "cer": 0.7832081911262798,
+        "wer": 1.1285367825383994,
+        "exact_match": 0.008968609865470852,
+        "digit_samples": 48,
+        "digit_sequence_match": 0.0,
+        "normalization": "Unicode NFC, whitespace collapsed, case preserved"
+      },
+      "elapsed_seconds": 176.11764471699985,
+      "created_at": "2026-11-14T12:47:51.475179+00:00",
+      "is_mock": false,
+      "provenance": {
+        "archive_sha256": "c6371c0a3a89301c0b6b2eac1d2d49f6f3d8e559a7a71b338655dde0a6a63b51",
+        "manifest_sha256": "e33b9f2affd7ffb4ab682c9155855f8ac33106c0a9b10613532a4045d58a5492",
+        "seed": 1019,
+        "python": "3.13.16",
+        "normalization": "NFC + whitespace; case preserved",
+        "tesseract_psm": 7,
+        "decoder": "greedy; max_new_tokens=64",
+        "writer_independent": false,
+        "tesseract_version": "5.3.4"
+      },
+      "limitations": [
+        "Cropped words, not whole handwritten pages.",
+        "No verified writer-independent split.",
+        "Imported results require researcher review."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "task": "handwriting_word_ocr",
+      "model": "Pretrained TrOCR-small",
+      "dataset": "RxHandBD v3 ML",
+      "dataset_sha256": "c6371c0a3a89301c0b6b2eac1d2d49f6f3d8e559a7a71b338655dde0a6a63b51",
+      "split": "test",
+      "samples": 1115,
+      "metrics": {
+        "samples": 1115,
+        "cer": 0.6371331058020477,
+        "wer": 1.4300727566693614,
+        "exact_match": 0.11300448430493273,
+        "digit_samples": 48,
+        "digit_sequence_match": 0.2708333333333333,
+        "normalization": "Unicode NFC, whitespace collapsed, case preserved"
+      },
+      "elapsed_seconds": 27.24114339700003,
+      "created_at": "2026-11-14T13:16:27.367455+00:00",
+      "is_mock": false,
+      "provenance": {
+        "archive_sha256": "c6371c0a3a89301c0b6b2eac1d2d49f6f3d8e559a7a71b338655dde0a6a63b51",
+        "manifest_sha256": "e33b9f2affd7ffb4ab682c9155855f8ac33106c0a9b10613532a4045d58a5492",
+        "seed": 1019,
+        "python": "3.13.16",
+        "normalization": "NFC + whitespace; case preserved",
+        "tesseract_psm": 7,
+        "decoder": "greedy; max_new_tokens=64",
+        "writer_independent": false,
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "device": "Tesla T4",
+        "checkpoint": "microsoft/trocr-small-handwritten",
+        "checkpoint_revision": null,
+        "decoder_start_token_id": 2
+      },
+      "limitations": [
+        "Cropped words, not whole handwritten pages.",
+        "No verified writer-independent split.",
+        "Imported results require researcher review."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "task": "handwriting_word_ocr",
+      "model": "Fine-tuned TrOCR-small",
+      "dataset": "RxHandBD v3 ML",
+      "dataset_sha256": "c6371c0a3a89301c0b6b2eac1d2d49f6f3d8e559a7a71b338655dde0a6a63b51",
+      "split": "test",
+      "samples": 1115,
+      "metrics": {
+        "samples": 1115,
+        "cer": 0.3433447098976109,
+        "wer": 0.7332255456750202,
+        "exact_match": 0.2878923766816143,
+        "digit_samples": 48,
+        "digit_sequence_match": 0.3333333333333333,
+        "normalization": "Unicode NFC, whitespace collapsed, case preserved"
+      },
+      "elapsed_seconds": 23.861260324000114,
+      "created_at": "2026-11-14T12:50:34.136828+00:00",
+      "is_mock": false,
+      "provenance": {
+        "archive_sha256": "c6371c0a3a89301c0b6b2eac1d2d49f6f3d8e559a7a71b338655dde0a6a63b51",
+        "manifest_sha256": "e33b9f2affd7ffb4ab682c9155855f8ac33106c0a9b10613532a4045d58a5492",
+        "seed": 1019,
+        "python": "3.13.16",
+        "normalization": "NFC + whitespace; case preserved",
+        "tesseract_psm": 7,
+        "decoder": "greedy; max_new_tokens=64",
+        "writer_independent": false,
+        "tesseract_version": "5.3.4",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "device": "Tesla T4",
+        "checkpoint": "/kaggle/working/medisummarize-ocr/run-reviewed/best-checkpoint",
+        "checkpoint_revision": null,
+        "training": {
+          "checkpoint": "microsoft/trocr-small-handwritten",
+          "revision": null,
+          "archive_sha256": "c6371c0a3a89301c0b6b2eac1d2d49f6f3d8e559a7a71b338655dde0a6a63b51",
+          "manifest_sha256": "e33b9f2affd7ffb4ab682c9155855f8ac33106c0a9b10613532a4045d58a5492",
+          "seed": 1019,
+          "epochs": 3,
+          "batch_size": 4,
+          "gradient_accumulation": 4,
+          "learning_rate": 5e-05,
+          "weight_decay": 0.01,
+          "selection_metric": "validation CER",
+          "device": "cuda",
+          "train_samples": 4012,
+          "validation_samples": 446
+        }
+      },
+      "limitations": [
+        "Cropped words, not whole handwritten pages.",
+        "No verified writer-independent split.",
+        "Imported results require researcher review."
+      ]
+    }
+  ]
+}
