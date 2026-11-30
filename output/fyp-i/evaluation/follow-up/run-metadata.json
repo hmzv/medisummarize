@@ -1,0 +1,55 @@
+{
+  "model": "qwen2.5:7b",
+  "model_license": "Apache-2.0",
+  "model_source": "https://ollama.com/library/qwen2.5:7b",
+  "loaded_model": {
+    "name": "qwen2.5:7b",
+    "model": "qwen2.5:7b",
+    "size": 5148633988,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M"
+    },
+    "expires_at": "2026-11-30T08:20:22.535438816Z",
+    "size_vram": 5148633988,
+    "context_length": 8192,
+    "runner": "llamacpp"
+  },
+  "ollama_version": "0.40.19",
+  "gpu": "Tesla T4, 580.178.04, 15360 MiB\nTesla T4, 580.178.04, 15360 MiB",
+  "source_bundle_sha256": "2fca8555b0bc61632d61aca76399edf8623d5dbac54c6bacea14c99c42218377",
+  "synthetic_manifest_sha256": "bf09fcb77782f8da79778f444a814b0971c7d79df9eb2cc5c4d74f22db455d6c",
+  "context_tokens": 8192,
+  "max_output_tokens": 1200,
+  "temperature": 0,
+  "evaluation_variants": [
+    "structured",
+    "timeline"
+  ],
+  "python_dependencies": [
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "certifi==2026.11.20",
+    "greenlet==3.5.6",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "idna==3.20",
+    "numpy==2.2.6",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.10.1",
+    "pydantic_core==2.50.5",
+    "python-dotenv==1.2.4",
+    "SQLAlchemy==2.0.41",
+    "typing-inspection==0.4.5",
+    "typing_extensions==4.16.0",
+    "zstandard==0.23.0"
+  ]
+}
