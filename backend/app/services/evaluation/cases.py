@@ -30,16 +30,17 @@ def synthetic_root() -> Path:
     return REPO_ROOT / "data" / "synthetic"
 
 
-def load_manifest() -> dict:
-    path = synthetic_root() / "manifest.json"
+def load_manifest(root: Path | None = None) -> dict:
+    path = (root or synthetic_root()) / "manifest.json"
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def load_cases() -> list[SyntheticCase]:
-    payload = load_manifest()
+def load_cases(root: Path | None = None) -> list[SyntheticCase]:
+    root = root or synthetic_root()
+    payload = load_manifest(root)
     cases: list[SyntheticCase] = []
     for raw in payload["cases"]:
-        folder = synthetic_root() / raw["slug"]
+        folder = root / raw["slug"]
         documents, notes = _documents_for_case(folder, raw)
         cases.append(
             SyntheticCase(

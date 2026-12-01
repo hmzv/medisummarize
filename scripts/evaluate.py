@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import sys
 import time
@@ -162,15 +163,24 @@ def _baseline_evidence(case) -> list[dict[str, object]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--variant", choices=("original", "structured", "timeline"), default="original")
+    parser.add_argument("--variant", choices=("original", "structured", "timeline"))
+    parser.add_argument("--dataset-dir", type=Path, help="Directory with manifest.json and case folders")
     args = parser.parse_args()
-    variant = args.variant
+    dataset_dir = args.dataset_dir
+    try:
+        cases = load_cases(dataset_dir)
+        manifest_hash = hashlib.sha256((dataset_dir / "manifest.json").read_bytes()).hexdigest() if dataset_dir else None
+    except (OSError, ValueError, KeyError) as exc:
+        parser.error(f"Failed to load evaluation dataset: {exc}")
+    if not cases:
+        parser.error("The evaluation dataset has no cases.")
+    variant = args.variant or ("structured" if dataset_dir else "original")
     revised = variant != "original"
     settings = get_settings()
     schema = StructuredSummary.model_json_schema() if revised else None
     provider = get_generation_provider(response_schema=schema)
     rows: list[dict] = []
-    for case in load_cases():
+    for case in cases:
         retrieval_started = time.perf_counter()
         if revised:
             baseline_evidence = _case_passages(case, short_ids=True)
@@ -187,6 +197,8 @@ def main() -> None:
             "non_retrieval", baseline_evidence, baseline_notes, case, provider, variant
         )
         for item in (rag, baseline):
+            if manifest_hash:
+                item["dataset_manifest_sha256"] = manifest_hash
             item.update(
                 {
                     "case_id": case.id,
@@ -207,6 +219,8 @@ def main() -> None:
             rows.append(item)
 
     out_dir = ROOT / "data" / "evaluation" / "results"
+    if manifest_hash:
+        out_dir = out_dir / "datasets" / manifest_hash
     if revised:
         out_dir /= variant
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -37,7 +37,10 @@ def reference(p,label):
  if pr is None:pr=E.Element(W+'pPr');p.insert(0,pr)
  tabs=pr.find('w:tabs',NS)
  if tabs is None:tabs=E.SubElement(pr,W+'tabs')
- tab=E.SubElement(tabs,W+'tab');tab.set(W+'val','right');tab.set(W+'leader','dot');tab.set(W+'pos','8800')
+ leaders=[tab for tab in tabs if tab.get(W+'val')=='right' and tab.get(W+'leader')=='dot']
+ for duplicate in leaders[1:]:tabs.remove(duplicate)
+ if not leaders:
+  tab=E.SubElement(tabs,W+'tab');tab.set(W+'val','right');tab.set(W+'leader','dot');tab.set(W+'pos','8800')
  # A tab run and page label preserve the editable field's existing cache text.
  r=E.Element(W+'r');E.SubElement(r,W+'tab');t=E.SubElement(r,W+'t');t.text=label
  end=p.xpath('./w:r[w:fldChar[@w:fldCharType="end"]]',namespaces=NS)

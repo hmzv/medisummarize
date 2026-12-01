@@ -19,6 +19,8 @@ We built MediSummarize to help reviewers bring a patient's documents together an
 
 For a live model during the defense, follow the [GPU setup and saved-output guide](docs/fyp-i/gpu-demo.md).
 
+To generate longitudinal patient charts in bulk, follow the [Synthea guide](docs/fyp-i/synthea.md). It covers preparing dated text notes for the app and running the batch evaluator.
+
 **Implemented in this repository (FYP-I prototype):**
 
 - FastAPI health/readiness, Alembic, React shell with the required disclaimer

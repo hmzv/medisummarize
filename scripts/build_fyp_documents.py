@@ -13,15 +13,16 @@ OUT=ROOT/'output/fyp-i'; TMP=ROOT/'tmp/artifacts'; FIG=ROOT/'docs/fyp-i/figures'
 for d in [OUT,TMP,FIG]:d.mkdir(parents=True,exist_ok=True)
 DOWNLOADS=Path.home()/'Downloads'
 SUP='Dr. Muhammad Yaseen Khan'; CODE='CS-FYP-1019'; DATE='30 November 2026'
+REPOSITORY='https://github.com/hmzv/medisummarize'
 TEAM=['Muhammad Humayun Dar - 23K-0795','Muhammad Hamza Siddiqui - 23K-0500','Hassan Jamal - 22K-5157']
 TITLE='MediSummarize AI'
-ABSTRACT=("A patient's history often sits across lab reports, prescriptions, discharge notes, and scanned pages. We built MediSummarize AI so a reviewer can bring those records together, read a structured draft, and open the source behind each claim. The prototype handles text and scans page by page, restricts access to the record owner, and retrieves relevant passages before calling a language model. We used sample records for FYP I and kept mock output separate from measured results. In Kaggle, Qwen2.5-7B returned five valid summaries out of six per condition when we compared retrieval with full-text input. After aligning the output schema and source IDs, each condition returned six valid summaries on the same cases. The follow-up gave both conditions identical context, so it left the effect of retrieval open. In a separate handwriting test on 1,115 cropped words, fine-tuning TrOCR brought the character error rate to 34.33%. We designed MediSummarize for future patient-document review. Use with patient data will require approval, stronger privacy controls, and clinical validation.")
+ABSTRACT=("MediSummarize AI brings a patient's lab reports, prescriptions, and discharge notes into one workspace. We built it so reviewers can check extracted text and trace draft summary claims back to the original pages. In a small pilot, we used Qwen2.5-7B to compare summaries based on retrieved passages with summaries based on the full record. Using the same output format and citation IDs improved the number of usable responses. Both methods saw the same source text in the follow-up, so the pilot could not establish a benefit from retrieval. In a separate handwriting test, fine-tuned TrOCR achieved a 34.33% character error rate on cropped words. Future use with patient records will require stronger privacy safeguards and clinical validation.")
 REFERENCES=[
 '[1] P. Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks," Advances in Neural Information Processing Systems, vol. 33, pp. 9459-9474, 2020. https://arxiv.org/abs/2005.11401.',
 '[2] E. Alsentzer et al., "Publicly Available Clinical BERT Embeddings," Proceedings of the 2nd Clinical Natural Language Processing Workshop, pp. 72-78, 2019. doi: 10.18653/v1/W19-1909. https://aclanthology.org/W19-1909/.',
 '[3] C.-Y. Lin, "ROUGE: A Package for Automatic Evaluation of Summaries," Text Summarization Branches Out, pp. 74-81, 2004. https://aclanthology.org/W04-1013/.',
 '[4] MediSummarize AI project team, "FYP I Project Proposal," FAST NUCES Karachi, Fall 2026, supplied project proposal.',
-'[5] MediSummarize AI project team, "Prototype source code and verification record," repository snapshot, 09 Nov. 2026. See docs/project-status.md, backend/tests, and frontend/src.'
+'[5] MediSummarize AI project team, "MediSummarize AI FYP I source code and tests," GitHub. '+REPOSITORY
 ]
 # Requirement, statement, use case, SDS section, verification and implementation status.
 FR=[
@@ -116,7 +117,7 @@ for sec,cat in [('5.1','Performance'),('5.2','Safety'),('5.3','Security'),('5.4'
  chosen=[r for r in NFR if r[1]==cat or (sec=='5.6' and r[1]=='Portability')]
  SRS[sec]=[T(['ID','Requirement','Verification','Priority'],[[r[0],r[2],r[5],'Must'] for r in chosen])]
 SDS={
-'Document Information':[T(['Field','Value'],[['Customer','FAST NUCES Karachi FYP I academic review'],['Project',TITLE+' / '+CODE],['Document','Software Design Specification'],['Document version','1.0'],['Related SRS','1.0'],['Status','Prepared for supervisor review'],['Authors','; '.join(TEAM)],['Approver',SUP+' (approval pending)'],['Issue date',DATE],['Location','D:/fyp/output/fyp-i']])],
+'Document Information':[T(['Field','Value'],[['Customer','FAST NUCES Karachi'],['Project',TITLE+' / '+CODE],['Document','Software Design Specification'],['Document version','1.0'],['Related SRS','1.0'],['Status','FYP I design'],['Authors','; '.join(TEAM)],['Approver',SUP],['Issue date',DATE],['Project repository',REPOSITORY]])],
 'Definitions, Acronyms and Abbreviations':[T(['Term','Description'],ABBR)],
 '1.1':['This SDS explains how release 1.0 satisfies the companion SRS. Developers use it for implementation, testers derive verification from its interfaces, and reviewers compare design intent with the current source snapshot [5].'],
 '1.2':['The intended readers are the project team, reviewers, and future maintainers. The SRS defines the actors, requirements, and release scope.'],
@@ -169,7 +170,7 @@ REPORT={
 '2.2':[T(['Approach','Method','Strength','Limitation','Project relevance'],[['RAG [1]','Retrieve external passages','Provides explicit context','Task/domain transfer needs testing','Basis for retrieved condition'],['Clinical BERT [2]','Clinical contextual encoder','Domain representation research','Not a full summary workflow','Future encoder comparison'],['ROUGE [3]','Reference overlap','Reproducible comparison','Cannot establish factual support','Automatic metric component'],['MediSummarize AI','Owned sources and evidence review','Inspectable end-to-end prototype','Small evaluation set','Current proof of concept']])],
 '2.3':['Our contribution is the review workflow and the way we can test it end to end. A reviewer can start with an uploaded file and follow a draft claim back to the extracted source. The pilot exposed where our approach needs work, including citation formatting and the need for a larger test of retrieval.'],
 '3.1':['Figure 1 follows a document through the app. After uploading the source, the reviewer checks the extracted page, generates a draft, and opens the cited passage. Mock mode lets us test these steps locally when a language model is unavailable.',I('pipeline','Figure 1: High level prototype workflow')],
-'3.2':['We built the upload and extraction steps first because summary quality depends on the text we can recover. We then tested record isolation and retrieval before adding structured output and the review screens. For the comparison, we recorded the development and held-out splits in the case manifest before running the model.','For each summary section, we retrieved up to four relevant chunks, then removed duplicate passages before sending them to the model. The baseline sent the full extracted record with the same provider and output schema. We recorded context length and runtime. On short records, retrieval often returned nearly every passage, leaving little difference between the inputs.'],
+'3.2':['We built the upload and extraction steps first because summary quality depends on the text we can recover. We then tested record isolation and retrieval before adding structured output and the review screens. For the comparison, we recorded the development and held-out splits in the case manifest before running the model.','For each summary section, we retrieved up to four relevant chunks, then removed duplicate passages before sending them to the model. The baseline sent the full extracted record with the same provider and output schema. We recorded context length and runtime. On short records, retrieval often returned nearly every passage, leaving little difference between the inputs.','We used Synthea [8] to generate sample patient records for testing. We built a converter that turns the export into dated visit notes that the app can read. The same process can generate larger batches when needed. We prepared the 30 charts used in the Kaggle comparison separately.'],
 '3.3':[T(['Layer / purpose','Technology','Justification'],STACK)],
 '3.4':[B('Technical feasibility'),'The review workflow runs locally with Python, Node.js, and SQLite. The lightweight lexical index needs no embedding model download. We ran the real-model pilot on a Kaggle Tesla T4 using a quantized 7B model.',B('Operational feasibility'),'We kept uploads, text review, and source navigation close together so the reviewer could check a claim without leaving the record. We still need clinicians to try the workflow before we can judge how well it fits their work.',B('Economic feasibility'),'The demo runs without a paid API. We have yet to estimate hosting or hardware costs for a deployment. Future experiments should record the resources and model licenses they depend on.'],
 '4.':['The companion SRS contains the full requirements. This chapter highlights the behaviors that matter most to the review workflow.'],
@@ -199,6 +200,7 @@ REPORT={
  B('Follow-up on the original cases'),
  'We repeated the experiment with a shared output schema and short source IDs, keeping the model, cases, and decoding settings fixed. Both methods returned valid JSON on all six held-out cases in both follow-up variants. After the format and ID fixes, all 15 scored claims per method cited valid IDs. Adding a timeline instruction reduced mean fact coverage from 83.3% to 77.8% in both methods, although all 10 scored claims per method still had valid IDs.',
  'Both methods captured the lisinopril stop after the format and ID fixes. With the timeline instruction, the full-text answer included its date and the retrieval answer missed the stop. Retrieval selected every available passage in the follow-up, giving both conditions identical prompts. A comparison on longer, unseen records would let us test what happens when retrieval has to choose.',
+ 'In a separate comparison on 30 charts with 24 dated notes each, both modes produced usable summaries on all 30 charts. Full-chart input matched 58.8% of the reference facts, compared with 45.4% for retrieval. Retrieval used about 42% fewer input characters.',
  B('Handwritten word recognition'),
  'For handwriting, we evaluated all 1,115 official RxHandBD v3 test crops [7]. We selected the fine-tuned checkpoint from epoch 3 using validation results. We reran the pretrained baseline with the published decoder start token so it used the intended decoding settings.',
  T(['OCR system','Character error rate','Exact matches','Digit sequences'],[
@@ -218,8 +220,9 @@ REPORT={
 'References':REFERENCES + [
  '[6] Qwen Team, Qwen2.5 7B Instruct, Apache-2.0 model. https://huggingface.co/Qwen/Qwen2.5-7B-Instruct.',
  '[7] M. M. Islam, RxHandBD, version 3, Mendeley Data. doi: 10.17632/dsb5r6vskg.3.',
+ '[8] J. Walonoski et al., "Synthea: An approach, method, and software mechanism for generating synthetic patients and the synthetic electronic health care record," J. Am. Med. Inform. Assoc., vol. 25, no. 3, pp. 230–238, 2018. doi: 10.1093/jamia/ocx079.',
 ],
-'Appendices':[B('Appendix A Synthetic dataset'),T(['Case','Split','Purpose','Upload files'],DATA_ROWS),B('Appendix B Reproduction'),'The README and GPU demo guide explain how to configure live generation and open saved summaries. The Kaggle notebooks and archived results record the inputs, settings, and outputs for each experiment. The submission checklist records the remaining acceptance steps.',B('Appendix C Academic review'),"The team still needs to complete supervisor review, signatures, and the university's similarity check."]
+'Appendices':[B('Appendix A Synthetic dataset'),T(['Case','Split','Purpose','Upload files'],DATA_ROWS),B('Appendix B Reproduction'),'The README and GPU demo guide explain how to configure live generation and open saved summaries. The Kaggle notebooks and archived results record the inputs, settings, and outputs for each experiment. The Synthea guide records the generator version, seeds, export settings, and steps to reproduce the batch. Review the sampled reference facts before scoring a new cohort.',B('Appendix C Academic review'),"The team still needs to complete supervisor review, signatures, and the university's similarity check."]
 }
 def font(size=30,bold=False):
  return ImageFont.truetype('C:/Windows/Fonts/arial'+('bd' if bold else '')+'.ttf',size)
@@ -366,7 +369,7 @@ def render_items(doc,items,prototype,captions):
    p=doc.add_paragraph();r=p.add_run(item[1]);r.bold=True;p.paragraph_format.keep_with_next=True;result.append(p._p)
   elif item[0]=='table':
    table_no=len(captions['tables'])+1; caption=f'Table {table_no}: '+subject;captions['tables'].append(caption)
-   p=doc.add_paragraph(caption);p.paragraph_format.keep_with_next=True;result.append(p._p)
+   p=add_caption(doc,caption,figure=False);result.append(p._p)
    table=add_table(doc,item[1],item[2],prototype)
    if subject in {'Paired summarization pilot','Handwritten word recognition'}:
     for row in table.findall(qn('w:tr'))[:-1]:
@@ -375,8 +378,18 @@ def render_items(doc,items,prototype,captions):
    result.append(table);result.append(add_paragraph(doc,''))
   elif item[0]=='image':
    p=doc.add_paragraph();p.paragraph_format.keep_with_next=True;p.add_run().add_picture(str(FIG/(item[1]+'.png')),width=Inches(6.05));result.append(p._p)
-   p=doc.add_paragraph(item[2]);captions['figures'].append(item[2]);result.append(p._p)
+   p=add_caption(doc,item[2],figure=True);captions['figures'].append(item[2]);result.append(p._p)
  return result
+
+def add_caption(doc,text,*,figure):
+ p=doc.add_paragraph()
+ r=p.add_run(text);r.font.name='Arial';r.font.size=Pt(11);r.italic=True
+ p.paragraph_format.space_before=Pt(3 if figure else 6)
+ p.paragraph_format.space_after=Pt(8 if figure else 3)
+ if figure:p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+ else:p.paragraph_format.keep_with_next=True
+ return p
+
 def key_for(text):
  m=re.match(r'^(\d+(?:\.\d+)*\.?)[ ]+',text)
  if m:
@@ -411,7 +424,7 @@ def fill_front(doc,kind):
    replacement=TEAM[count%3];count+=1
   else:
    replacement=text
-   pairs={'[TITLE OF YOUR PROJECT]':TITLE,'[Project Title]':TITLE,'[Title of Your Project]':TITLE,'[Title of your project]':TITLE,'[Dr./Mr./Ms. Supervisor Name]':SUP,'[Dr./Mr./Ms. Co-Supervisor Name]':'Not applicable - no co-supervisor','[Project code]':CODE,'[Name or "N/A"]':'Not applicable - no co-supervisor','[Month Year]':'November 2026','[DD Month YYYY]':DATE,'[DD/MM/YYYY]':'09/11/2026','[DD/MM/YY]':'09/11/26','[1.0]':'1.0','[Draft / Reviewed / Approved]':'Prepared for supervisor review','[Supervisor name]':SUP,'[Organization / client]':'FAST NUCES Karachi academic project','[Repository / drive link]':'D:/fyp','[Names]':'; '.join(TEAM),'[Name]':SUP}
+   pairs={'[TITLE OF YOUR PROJECT]':TITLE,'[Project Title]':TITLE,'[Title of Your Project]':TITLE,'[Title of your project]':TITLE,'[Dr./Mr./Ms. Supervisor Name]':SUP,'[Dr./Mr./Ms. Co-Supervisor Name]':'Not applicable - no co-supervisor','[Project code]':CODE,'[Name or "N/A"]':'Not applicable - no co-supervisor','[Month Year]':'December 2026','[DD Month YYYY]':'2 December 2026','[DD/MM/YYYY]':'09/11/2026','[DD/MM/YY]':'09/11/26','[1.0]':'1.0','[Draft / Reviewed / Approved]':'Prepared for supervisor review','[Supervisor name]':SUP,'[Organization / client]':'FAST NUCES Karachi academic project','[Repository / drive link]':REPOSITORY,'[Names]':'; '.join(TEAM),'[Name]':SUP}
    for a,b in pairs.items():replacement=replacement.replace(a,b)
   if replacement!=text:set_plain_text(p,replacement)
  # Remove instruction and formatting boxes rather than treating them as project content.
@@ -430,13 +443,19 @@ def fill_front(doc,kind):
  settings=doc.settings.element;old=settings.find(qn('w:updateFields'))
  if old is None:old=OxmlElement('w:updateFields');settings.append(old)
  old.set(qn('w:val'),'true')
-def add_toc(doc):
+def add_toc(doc, *, use_template_styles=False):
  for p in doc.paragraphs:
   if p.text.strip()=='Table of Contents':
    anchor=p._p
    headings=[q for q in doc.paragraphs if q.style.name.startswith('Heading') and q.text not in {'Table of Contents','List of Figures','List of Tables'}]
    for i,h in enumerate(headings):
-    el=OxmlElement('w:p');pr=OxmlElement('w:pPr');spacing=OxmlElement('w:spacing');spacing.set(qn('w:after'),'20');pr.append(spacing);el.append(pr)
+    el=OxmlElement('w:p');pr=OxmlElement('w:pPr');el.append(pr)
+    if use_template_styles:
+     style=OxmlElement('w:pStyle');style.set(qn('w:val'),'TOC'+h.style.name[-1]);pr.append(style)
+     tabs=OxmlElement('w:tabs');tab=OxmlElement('w:tab')
+     for name,value in [('val','right'),('leader','dot'),('pos','9016')]:tab.set(qn('w:'+name),value)
+     tabs.append(tab);pr.append(tabs)
+    spacing=OxmlElement('w:spacing');spacing.set(qn('w:after'),'20');pr.append(spacing)
     if i==0:
      r=OxmlElement('w:r');b=OxmlElement('w:fldChar');b.set(qn('w:fldCharType'),'begin');r.append(b);el.append(r)
      r=OxmlElement('w:r');ins=OxmlElement('w:instrText');ins.text='TOC \\o "1-3" \\h \\z \\u';r.append(ins);el.append(r)
@@ -487,7 +506,7 @@ def build(kind,content):
  for p in doc.paragraphs:
   if p.text=='List of Figures':replace_section(doc,p,captions['figures'],prototype,{'figures':[],'tables':[]})
   if p.text=='List of Tables':replace_section(doc,p,captions['tables'],prototype,{'figures':[],'tables':[]})
- add_toc(doc)
+ add_toc(doc,use_template_styles=(kind=='Final_Report'))
  # Remove leftover guidance and restore source section geometry exactly.
  for p in list(doc.paragraphs):
   if p.text.strip().startswith('[') and not re.match(r'^\[\d+\]',p.text):
@@ -528,7 +547,7 @@ def main():
  common_history=[T(['Version','Author','Date','Change'],[['1.0','Project team',DATE,'Prepared implementation-aligned documentation for supervisor review.']])]
  for data in [SRS,SDS]:
   data['Document History']=common_history
-  data['Document Sign-Off']=[T(['Version','Authority','Signature','Date'],[['1.0',SUP,'Pending supervisor review','Not signed']])]
- SRS['Distribution List']=[T(['Name','Role','Date sent'],[[SUP,'Supervisor','Not yet distributed'],['Project team','Authors','Local working copy']])]
+  data['Document Sign-Off']=[T(['Version','Authority','Signature','Date'],[['1.0',SUP,'','']])]
+ SRS['Distribution List']=[T(['Name','Role','Date sent'],[[SUP,'Supervisor','']])]
  build('SRS',SRS);build('SDS',SDS);build('Final_Report',REPORT)
 if __name__=='__main__':main()
