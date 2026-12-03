@@ -1,0 +1,12 @@
+Home blood pressure log
+
+Patient-reported readings | MS-26017 | 24 February 2026
+
+Morning readings
+21 February 142/87 mmHg
+22 February 139/86 mmHg
+23 February 136/84 mmHg
+24 February 138/85 mmHg
+
+Patient comment
+Readings were taken seated before breakfast. Patient reported taking the current amlodipine 10 mg dose each morning. No missed doses were noted in this four-day log.

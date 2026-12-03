@@ -1,0 +1,4 @@
+Medication reconciliation
+Record MS-26021 | 10 March 2026
+
+Metformin immediate release 500 mg twice daily was discontinued. Metformin extended release 1,000 mg with the evening meal was entered as the active regimen. The clinician recorded suspected gastrointestinal intolerance to the immediate-release formulation, with no allergy entered for metformin.

@@ -1,0 +1,4 @@
+Allergy history update
+Record MS-26022 | 20 May 2026
+
+The patient reported that trimethoprim-sulfamethoxazole caused an itchy rash several years earlier. The exact date was unknown. The reaction was entered as patient-reported. Hoarseness during fluticasone use remained documented separately as a suspected side effect.

@@ -1,0 +1,4 @@
+Medication timing review
+Record MS-26025 | 12 May 2026
+
+The patient reported sometimes taking an over-the-counter calcium carbonate supplement with morning medications. The supplement strength was unknown. Levothyroxine 75 mcg remained active. The chart records a discussion of timing and does not establish a cause for any prior lab variation.

@@ -1,0 +1,4 @@
+Medication refill message
+Record MS-26022 | 28 July 2026
+
+The patient reported missing two controller doses while traveling and resuming the usual budesonide schedule after returning. The note describes a brief dry cough and records no additional diagnosis or change in medication.

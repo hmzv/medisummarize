@@ -1,0 +1,4 @@
+Medication reconciliation
+Record MS-26025 | 5 February 2026
+
+Levothyroxine 50 mcg every morning was marked superseded. Levothyroxine 75 mcg every morning was entered as active. No second thyroid medicine was added.

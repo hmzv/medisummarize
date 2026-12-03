@@ -1,0 +1,4 @@
+Allergy history review
+Record MS-26024 | 23 June 2026
+
+The patient could not confirm details of a possible past medication rash recorded in an older scheduling note. The chart lists allergy history as unresolved. Propranolol-associated lightheadedness remained separately documented as a suspected adverse effect.

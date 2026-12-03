@@ -1,0 +1,4 @@
+Allergy reconciliation
+Record MS-26021 | 19 May 2026
+
+The patient reported developing a rash after an unknown sulfonamide antibiotic years earlier. The exact medicine and date could not be recalled. The reaction was entered as patient-reported. Prior loose stools with immediate-release metformin remained in the adverse-effect history.
